@@ -1,0 +1,186 @@
+﻿<Window x:Class="Lab07Capas.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab07Capas"
+        mc:Ignorable="d"
+        Title="Invoice Management System" Height="600" Width="1000">
+    <Grid>
+        <TabControl>
+            <!-- TAB DE PRODUCTOS -->
+            <TabItem Header="Products">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Formulario de Productos -->
+                    <Border Margin="10" Padding="10" BorderBrush="#DDD" BorderThickness="1" CornerRadius="6">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Name:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBox x:Name="txtProductName" Grid.Column="1" Width="200" />
+
+                            <TextBlock Grid.Column="3" Text="Price:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBox x:Name="txtProductPrice" Grid.Column="4" Width="100" />
+
+                            <TextBlock Grid.Row="1" Text="Stock:" VerticalAlignment="Center" Margin="0,10,6,0"/>
+                            <TextBox x:Name="txtProductStock" Grid.Row="1" Grid.Column="1" Width="120" Margin="0,10,0,0"/>
+
+                            <StackPanel Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="3"
+                                    Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                <Button Content="GetAll"  Click="ProductRead_Click"   Margin="0,0,6,0" Width="70"/>
+                                <Button Content="Create"  Click="ProductCreate_Click" Margin="0,0,6,0" Width="70"/>
+                                <Button Content="Update"  Click="ProductUpdate_Click" Margin="0,0,6,0" Width="70"/>
+                                <Button Content="Delete"  Click="ProductDelete_Click" Width="70"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- DataGrid de Productos -->
+                    <DataGrid x:Name="ProductsDataGrid" Grid.Row="1" Margin="10"
+                          AutoGenerateColumns="False"
+                          SelectionMode="Single"
+                          SelectionChanged="ProductsDataGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ProductID" Binding="{Binding ProductID}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Name"      Binding="{Binding Name}" />
+                            <DataGridTextColumn Header="Price"     Binding="{Binding Price}" />
+                            <DataGridTextColumn Header="Stock"     Binding="{Binding Stock}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB DE CUSTOMERS -->
+            <TabItem Header="Customers">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Formulario de Customers -->
+                    <Border Margin="10" Padding="10" BorderBrush="#DDD" BorderThickness="1" CornerRadius="6">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="200"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Name:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBox x:Name="txtCustomerName" Grid.Column="1" Width="200" />
+
+                            <TextBlock Grid.Column="3" Text="Address:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBox x:Name="txtCustomerAddress" Grid.Column="4" Width="180" />
+
+                            <TextBlock Grid.Row="1" Text="Phone:" VerticalAlignment="Center" Margin="0,10,6,0"/>
+                            <TextBox x:Name="txtCustomerPhone" Grid.Row="1" Grid.Column="1" Width="150" Margin="0,10,0,0"/>
+
+                            <StackPanel Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="2"
+                                    Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                <Button Content="GetAll"  Click="CustomerRead_Click"   Margin="0,0,6,0" Width="70"/>
+                                <Button Content="Create"  Click="CustomerCreate_Click" Margin="0,0,6,0" Width="70"/>
+                                <Button Content="Update"  Click="CustomerUpdate_Click" Margin="0,0,6,0" Width="70"/>
+                                <Button Content="Delete"  Click="CustomerDelete_Click" Width="70"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- DataGrid de Customers -->
+                    <DataGrid x:Name="CustomersDataGrid" Grid.Row="1" Margin="10"
+                          AutoGenerateColumns="False"
+                          SelectionMode="Single"
+                          SelectionChanged="CustomersDataGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="CustomerID" Binding="{Binding CustomerID}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Name"       Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Address"    Binding="{Binding Address}" Width="*"/>
+                            <DataGridTextColumn Header="Phone"      Binding="{Binding Phone}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB DE INVOICES -->
+            <TabItem Header="Invoices">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Formulario de Invoices -->
+                    <Border Margin="10" Padding="10" BorderBrush="#DDD" BorderThickness="1" CornerRadius="6">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="150"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Customer:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <ComboBox x:Name="cboCustomer" Grid.Column="1" Width="200" 
+                                      DisplayMemberPath="Name" 
+                                      SelectedValuePath="CustomerID"/>
+
+                            <TextBlock Grid.Column="3" Text="Date:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <DatePicker x:Name="dpInvoiceDate" Grid.Column="4" Width="130" />
+
+                            <TextBlock Grid.Row="1" Text="Total:" VerticalAlignment="Center" Margin="0,10,6,0"/>
+                            <TextBox x:Name="txtInvoiceTotal" Grid.Row="1" Grid.Column="1" Width="120" Margin="0,10,0,0"/>
+
+                            <StackPanel Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="2"
+                                    Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                <Button Content="GetAll"  Click="InvoiceRead_Click"   Margin="0,0,6,0" Width="70"/>
+                                <Button Content="Create"  Click="InvoiceCreate_Click" Margin="0,0,6,0" Width="70"/>
+                                <Button Content="Update"  Click="InvoiceUpdate_Click" Margin="0,0,6,0" Width="70"/>
+                                <Button Content="Delete"  Click="InvoiceDelete_Click" Width="70"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- DataGrid de Invoices -->
+                    <DataGrid x:Name="InvoicesDataGrid" Grid.Row="1" Margin="10"
+                          AutoGenerateColumns="False"
+                          SelectionMode="Single"
+                          SelectionChanged="InvoicesDataGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="InvoiceID" Binding="{Binding InvoiceID}" IsReadOnly="True" Width="80"/>
+                            <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="*"/>
+                            <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat='{}{0:dd/MM/yyyy}'}" Width="100"/>
+                            <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat='{}{0:C2}'}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
